@@ -1,6 +1,6 @@
 Name:           pam_pinlock
 Version:        1.0.0
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        Secure PIN-based authentication module for Linux
 
 License:        MIT
@@ -44,13 +44,21 @@ sed -i 's/$(CC) $(CFLAGS) -o/$(CC) $(CFLAGS) $(LDFLAGS) -o/' Makefile
     PAM_MODULE_DIR=/%{_lib}/security \
     EXAMPLEDIR=%{_datadir}/%{name}/examples
 
+# Install default config file
+install -D -m 644 examples/pinlock.conf %{buildroot}%{_sysconfdir}/pinlock.conf
+
 %files
 %license LICENSE
 %doc README.md
+%config(noreplace) %{_sysconfdir}/pinlock.conf
 %{_bindir}/pinlockctl
 /%{_lib}/security/pam_pinlock.so
 %{_datadir}/%{name}/examples/pinlock.conf
 
 %changelog
+* Sun Mar 29 2026 Bernhard Friedreich <friesoft@gmail.com> - 1.0.0-2
+- Fix missing debug symbols by forcing rebuild and patching Makefile
+- Install default config file at /etc/pinlock.conf
+
 * Sun Mar 29 2026 Bernhard Friedreich <friesoft@gmail.com> - 1.0.0-1
 - Initial package for Fedora
